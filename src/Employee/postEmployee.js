@@ -76,7 +76,7 @@ const postEmployee = async (event) => {
       data.photoUrl = `https://${process.env.S3_BUCKET_NAME}.s3.amazonaws.com/${fileName}`;
     }
     
-    const dateStr = data.date.split("-");
+    const dateStr = data.createdAt.split("-");
     const year = dateStr[0];
     const month = dateStr[1];
     const day = dateStr[2];

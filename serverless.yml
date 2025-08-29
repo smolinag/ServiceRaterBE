@@ -65,6 +65,13 @@ functions:
           path: /employee
           method: post
           cors: true
+  deleteEmployee:
+    handler: src/Employee/deleteEmployee.handler
+    events:
+      - http:
+          path: /employee
+          method: delete
+          cors: true
 
 resources:
   Resources:

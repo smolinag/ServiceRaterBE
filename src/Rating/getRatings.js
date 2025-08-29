@@ -11,7 +11,7 @@ const getRatings = async (event) => {
   console.log(event);
 
   if (event["queryStringParameters"]) {
-    const id = event["queryStringParameters"]["userId"];
+    const id = event["queryStringParameters"]["id"];
     const year = event["queryStringParameters"]["year"];
     const month = event["queryStringParameters"]["month"];
     const day = event["queryStringParameters"]["day"];
@@ -20,9 +20,9 @@ const getRatings = async (event) => {
       if (year) {
         rangeId = year;
         if (month) {
-          rangeId += "-" + month;
+          rangeId += "-" + month.toString().padStart(2, "0");
           if (day) {
-            rangeId += "-" + day;
+            rangeId += "-" + day.toString().padStart(2, "0");
           }
         }
       }
@@ -40,7 +40,7 @@ const getRatings = async (event) => {
       };
       console.log(params);
       try {
-        const data = await dynamoDB.send(QueryCommand(params)).promise();
+        const data = await dynamoDB.send(new QueryCommand(params));
         ratings = data.Items;
         console.log(ratings);
         statusCode = 200;
