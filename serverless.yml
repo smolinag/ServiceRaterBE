@@ -20,6 +20,7 @@ provider:
   environment:
     EMPLOYEE_TABLE: Employee
     RATING_TABLE: Rating
+    COMPANY_TABLE: Company
     S3_BUCKET_NAME: ${self:custom.bucketName}
 
 # you can add statements to the Lambda function's IAM Role here
@@ -30,6 +31,7 @@ provider:
       Resource:
         - arn:aws:dynamodb:${self:provider.region}:${aws:accountId}:table/Rating
         - arn:aws:dynamodb:${self:provider.region}:${aws:accountId}:table/Employee
+        - arn:aws:dynamodb:${self:provider.region}:${aws:accountId}:table/Company
     - Effect: Allow
       Action:
         - s3:PutObject
@@ -72,6 +74,20 @@ functions:
           path: /employee
           method: delete
           cors: true
+  updateEmployee:
+    handler: src/Employee/updateEmployee.handler
+    events:
+      - http:
+          path: /employee
+          method: put
+          cors: true
+  getCompany:
+    handler: src/Company/getCompany.handler
+    events:
+      - http:
+          path: /company
+          method: get
+          cors: true
 
 resources:
   Resources:
@@ -105,6 +121,17 @@ resources:
             KeyType: HASH
           - AttributeName: rangeId
             KeyType: RANGE
+    Company:
+      Type: AWS::DynamoDB::Table
+      Properties:
+        TableName: Company
+        BillingMode: PAY_PER_REQUEST
+        AttributeDefinitions:
+          - AttributeName: id
+            AttributeType: S
+        KeySchema:
+          - AttributeName: id
+            KeyType: HASH
     PublicImageBucket:
       Type: 'AWS::S3::Bucket'
       Properties:

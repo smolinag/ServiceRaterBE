@@ -73,7 +73,6 @@ const postEmployee = async (event) => {
           body: JSON.stringify({ error: "Could not upload photo" }),
         };
       }
-      data.photoUrl = `https://${process.env.S3_BUCKET_NAME}.s3.amazonaws.com/${fileName}`;
     }
     
     const dateStr = data.createdAt.split("-");
