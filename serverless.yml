@@ -88,6 +88,13 @@ functions:
           path: /company
           method: get
           cors: true
+  updateCompany:
+    handler: src/Company/updateCompany.handler
+    events:
+      - http:
+          path: /company
+          method: put
+          cors: true
 
 resources:
   Resources:
@@ -125,6 +132,17 @@ resources:
       Type: AWS::DynamoDB::Table
       Properties:
         TableName: Company
+        BillingMode: PAY_PER_REQUEST
+        AttributeDefinitions:
+          - AttributeName: id
+            AttributeType: S
+        KeySchema:
+          - AttributeName: id
+            KeyType: HASH
+    Device:
+      Type: AWS::DynamoDB::Table
+      Properties:
+        TableName: Device
         BillingMode: PAY_PER_REQUEST
         AttributeDefinitions:
           - AttributeName: id

@@ -25,6 +25,7 @@ const postRating = async (event) => {
       createdAt: data.date,
       raterName: data.raterName,
       ratingTimeMs: data.ratingTimeMs,
+      product: data.product
     };
     const params = {
       TableName: process.env.RATING_TABLE,

@@ -84,7 +84,8 @@ const postEmployee = async (event) => {
       rangeId: data.employeeName + "-" + year + "-" + month + "-" + day + "-" + new Date().toLocaleString(),
       employeeName: data.employeeName,      
       createdAt: data.date,
-      photoUrl: fileName
+      photoUrl: fileName,
+      createdFromDeviceId: data.createdFromDeviceId
     };
     const params = {
       TableName: process.env.EMPLOYEE_TABLE,
