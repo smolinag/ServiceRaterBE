@@ -152,6 +152,7 @@ const updateEmployee = async (event) => {
       employeeToUpdate.updatedAt = new Date().toISOString();
       employeeToUpdate.version = employeeToUpdate.version ? employeeToUpdate.version + 1 : 1;
       employeeToUpdate.updatedFromDeviceId = data.updatedFromDeviceId;
+      employeeToUpdate.updatedFromDeviceAlias = data.updatedFromDeviceAlias || data.updatedFromDeviceId;
       const params = {
         TableName: process.env.EMPLOYEE_TABLE,
         Item: employeeToUpdate,

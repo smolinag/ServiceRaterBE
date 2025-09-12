@@ -21,6 +21,7 @@ provider:
     EMPLOYEE_TABLE: Employee
     RATING_TABLE: Rating
     COMPANY_TABLE: Company
+    DEVICE_TABLE: Device
     S3_BUCKET_NAME: ${self:custom.bucketName}
 
 # you can add statements to the Lambda function's IAM Role here
@@ -32,6 +33,7 @@ provider:
         - arn:aws:dynamodb:${self:provider.region}:${aws:accountId}:table/Rating
         - arn:aws:dynamodb:${self:provider.region}:${aws:accountId}:table/Employee
         - arn:aws:dynamodb:${self:provider.region}:${aws:accountId}:table/Company
+        - arn:aws:dynamodb:${self:provider.region}:${aws:accountId}:table/Device
     - Effect: Allow
       Action:
         - s3:PutObject
@@ -93,6 +95,20 @@ functions:
     events:
       - http:
           path: /company
+          method: put
+          cors: true
+  getDevice:
+    handler: src/Device/getDevice.handler
+    events:
+      - http:
+          path: /device
+          method: get
+          cors: true
+  updateDevice:
+    handler: src/Device/updateDevice.handler
+    events:
+      - http:
+          path: /device
           method: put
           cors: true
 

@@ -103,6 +103,7 @@ const updateCompany = async (event) => {
       companyToUpdate.updatedAt = new Date().toISOString();
       companyToUpdate.version = companyToUpdate.version ? companyToUpdate.version + 1 : 1;
       companyToUpdate.updatedFromDeviceId = data.updatedFromDeviceId;
+      companyToUpdate.updatedFromDeviceAlias = data.updatedFromDeviceAlias || data.updatedFromDeviceId;
       const params = {
         TableName: process.env.COMPANY_TABLE,
         Item: companyToUpdate,

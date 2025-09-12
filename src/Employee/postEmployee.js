@@ -1,6 +1,7 @@
 const { DynamoDBClient } = require("@aws-sdk/client-dynamodb");
 const { DynamoDBDocumentClient, PutCommand } = require("@aws-sdk/lib-dynamodb");
 const { S3Client, PutObjectCommand } = require("@aws-sdk/client-s3");
+const { create } = require("domain");
 
 const uploadFileToS3 = async (fileName, fileContent, fileType) => {
   try {
@@ -85,7 +86,8 @@ const postEmployee = async (event) => {
       employeeName: data.employeeName,      
       createdAt: data.date,
       photoUrl: fileName,
-      createdFromDeviceId: data.createdFromDeviceId
+      createdFromDeviceId: data.createdFromDeviceId,
+      createdFromDeviceAlias: data.createdFromDeviceAlias || data.createdFromDeviceId,
     };
     const params = {
       TableName: process.env.EMPLOYEE_TABLE,
